@@ -1,0 +1,148 @@
+export type Product = {
+  id: number;
+  name: string;
+  price: number;
+  category: string;
+  description: string;
+  image: string;
+  rating: number;
+  reviews: number;
+  seller: string;
+};
+
+export const PRODUCTS: Product[] = [
+  {
+    id: 1,
+    name: "Handmade Ceramic Mug",
+    price: 24.99,
+    category: "Home & Living",
+    description: "Beautiful hand-thrown ceramic mug, perfect for your morning coffee. Each piece is unique with a natural glaze finish.",
+    image: "🏺",
+    rating: 4.8,
+    reviews: 132,
+    seller: "ClayCraft Studio",
+  },
+  {
+    id: 2,
+    name: "Vintage Leather Journal",
+    price: 38.50,
+    category: "Stationery",
+    description: "Hand-stitched leather journal with 200 pages of premium cream paper. A perfect gift for writers and dreamers.",
+    image: "📓",
+    rating: 4.6,
+    reviews: 87,
+    seller: "LeatherWorks",
+  },
+  {
+    id: 3,
+    name: "Macramé Wall Hanging",
+    price: 55.00,
+    category: "Home & Living",
+    description: "Boho-style macramé wall hanging, handcrafted with 100% cotton rope. Adds a warm, earthy vibe to any room.",
+    image: "🪢",
+    rating: 4.9,
+    reviews: 214,
+    seller: "KnotByNature",
+  },
+  {
+    id: 4,
+    name: "Pressed Flower Bookmark",
+    price: 8.99,
+    category: "Stationery",
+    description: "Delicate bookmark with real pressed wildflowers sealed under resin. Comes in a gift-ready envelope.",
+    image: "🌸",
+    rating: 4.7,
+    reviews: 56,
+    seller: "PetalPress",
+  },
+  {
+    id: 5,
+    name: "Soy Wax Candle Set",
+    price: 32.00,
+    category: "Home & Living",
+    description: "Set of 3 hand-poured soy wax candles in lavender, vanilla and cedarwood. 30+ hours burn time each.",
+    image: "🕯️",
+    rating: 4.5,
+    reviews: 178,
+    seller: "WickWonders",
+  },
+  {
+    id: 6,
+    name: "Silver Moon Ring",
+    price: 19.99,
+    category: "Jewellery",
+    description: "Dainty sterling silver crescent moon ring. Adjustable band fits sizes 5-9. Comes in a velvet pouch.",
+    image: "💍",
+    rating: 4.8,
+    reviews: 301,
+    seller: "LunaForge",
+  },
+  {
+    id: 7,
+    name: "Watercolour Print — Mountains",
+    price: 15.00,
+    category: "Art & Prints",
+    description: "A5 archival print of an original watercolour mountain landscape. Printed on 300gsm fine art paper.",
+    image: "🖼️",
+    rating: 4.4,
+    reviews: 43,
+    seller: "InkHorizon",
+  },
+  {
+    id: 8,
+    name: "Hand-dyed Linen Tote",
+    price: 42.00,
+    category: "Bags",
+    description: "Naturally dyed linen tote with reinforced handles. Durable, washable and beautifully unique.",
+    image: "👜",
+    rating: 4.7,
+    reviews: 95,
+    seller: "DyeNaturale",
+  },
+  {
+    id: 9,
+    name: "Wooden Phone Stand",
+    price: 27.50,
+    category: "Home & Living",
+    description: "Minimalist walnut phone stand, hand-finished with natural oil. Fits all phone sizes. Desktop-ready.",
+    image: "📱",
+    rating: 4.6,
+    reviews: 62,
+    seller: "GrainWorks",
+  },
+  {
+    id: 10,
+    name: "Beaded Friendship Bracelet",
+    price: 12.00,
+    category: "Jewellery",
+    description: "Handmade bracelet with semi-precious stones and adjustable sliding knot. Comes in 6 colour combos.",
+    image: "📿",
+    rating: 4.3,
+    reviews: 189,
+    seller: "BeadsByMaya",
+  },
+  {
+    id: 11,
+    name: "Herbal Tea Blend Set",
+    price: 22.00,
+    category: "Food & Drink",
+    description: "Trio of organic loose-leaf tea blends: Calm, Focus, and Sleep. Packed in reusable glass jars.",
+    image: "🍵",
+    rating: 4.9,
+    reviews: 247,
+    seller: "HerbNest",
+  },
+  {
+    id: 12,
+    name: "Custom Name Necklace",
+    price: 34.00,
+    category: "Jewellery",
+    description: "Personalised gold-plated name necklace on a 16\" chain. Specify your name at checkout.",
+    image: "✨",
+    rating: 4.8,
+    reviews: 412,
+    seller: "GoldScript",
+  },
+];
+
+export const CATEGORIES = ["All", "Home & Living", "Stationery", "Jewellery", "Art & Prints", "Bags", "Food & Drink"];
