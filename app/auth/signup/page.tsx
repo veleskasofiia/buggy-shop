@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -22,25 +23,28 @@ export default function SignupPage() {
     return Object.keys(e).length === 0;
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
 
-    const users = JSON.parse(localStorage.getItem("craftly_users") || "[]");
-    const exists = users.find((u: { email: string }) => u.email === form.email);
-    if (exists) {
-      setErrors({ email: "An account with this email already exists" });
+    const { data, error } = await supabase.auth.signUp({
+      email: form.email,
+      password: form.password,
+      options: { data: { full_name: form.name } },
+    });
+
+    if (error) {
+      setErrors({ email: error.message });
       setLoading(false);
       return;
     }
 
-    users.push({ name: form.name, email: form.email, password: form.password });
-    localStorage.setItem("craftly_users", JSON.stringify(users));
-    localStorage.setItem("craftly_session", JSON.stringify({ name: form.name, email: form.email }));
-    window.dispatchEvent(new Event("auth-updated"));
-
-    setTimeout(() => router.push("/"), 600);
+    if (data.user) {
+      localStorage.setItem("craftly_session", JSON.stringify({ name: form.name, email: form.email }));
+      window.dispatchEvent(new Event("auth-updated"));
+      router.push("/");
+    }
   }
 
   function set(field: string, value: string) {

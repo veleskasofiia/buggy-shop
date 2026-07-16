@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -9,7 +10,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
 
@@ -19,20 +20,21 @@ export default function LoginPage() {
     }
 
     setLoading(true);
-    const users = JSON.parse(localStorage.getItem("craftly_users") || "[]");
-    // BUG #11: checks email exists but does NOT verify the password — any password logs you in
-    const user = users.find((u: { email: string }) => u.email === form.email);
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
+      email: form.email,
+      password: form.password,
+    });
 
-    setTimeout(() => {
-      if (!user) {
-        setError("No account found with this email. Please sign up first.");
-        setLoading(false);
-        return;
-      }
-      localStorage.setItem("craftly_session", JSON.stringify({ name: user.name, email: user.email }));
-      window.dispatchEvent(new Event("auth-updated"));
-      router.push("/");
-    }, 600);
+    if (authError || !data.user) {
+      setError("Invalid email or password. Please try again.");
+      setLoading(false);
+      return;
+    }
+
+    const name = data.user.user_metadata?.full_name || data.user.email || "User";
+    localStorage.setItem("craftly_session", JSON.stringify({ name, email: data.user.email }));
+    window.dispatchEvent(new Event("auth-updated"));
+    router.push("/");
   }
 
   function set(field: string, value: string) {
